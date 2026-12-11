@@ -30,13 +30,15 @@ body, h1, h2, p {
   min-height: 4.25rem;
 }
 
-.marca, h1, h2 {
+h1, h2 {
   font-family: Georgia, serif;
   font-weight: normal;
 }
 
 .marca {
-  font-size: 1.5rem;
+  display: block;
+  width: clamp(6rem, 12vw, 7.5rem);
+  height: auto;
 }
 
 a {
