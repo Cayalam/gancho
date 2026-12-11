@@ -21,22 +21,31 @@
       <h1>Catálogo de bolsos</h1>
       <p>Los bolsos, las imágenes y los precios de este catálogo son de ejemplo.</p>
     </header>
+    <fieldset class="filtro" hidden>
+      <legend>Tipo de bolso</legend>
+      <div class="opciones-filtro">
+        <label><input type="radio" name="tipo" value="todos" checked> Todos</label>
+        <label><input type="radio" name="tipo" value="tote"> Tote</label>
+        <label><input type="radio" name="tipo" value="bandolera"> Bandolera</label>
+        <label><input type="radio" name="tipo" value="hombro"> Hombro</label>
+      </div>
+    </fieldset>
     <ul class="catalogo">
-      <li class="tarjeta">
+      <li class="tarjeta" data-tipo="tote">
         <img src="img/bolsos/avellana.jpg" alt="Bolso tote marrón coñac con dos asas altas">
         <div class="detalle">
           <h2>Tote Avellana</h2>
           <p>$179.000 COP</p>
         </div>
       </li>
-      <li class="tarjeta">
+      <li class="tarjeta" data-tipo="bandolera">
         <img src="img/bolsos/arena.jpg" alt="Bandolera de fibra tejida color crema con correa marrón clara">
         <div class="detalle">
           <h2>Bandolera Arena</h2>
           <p>$129.000 COP</p>
         </div>
       </li>
-      <li class="tarjeta">
+      <li class="tarjeta" data-tipo="hombro">
         <img src="img/bolsos/luna.jpg" alt="Bolso negro de hombro en forma de media luna con asa corta">
         <div class="detalle">
           <h2>Bolso Luna</h2>
@@ -49,5 +58,20 @@
       <p>Correo de ejemplo <strong>contacto@example.com</strong></p>
     </section>
   </main>
+  <script>
+    const filtro = document.querySelector('.filtro');
+    const tarjetas = document.querySelectorAll('.catalogo [data-tipo]');
+
+    function aplicarFiltro() {
+      const tipo = filtro.querySelector('input:checked').value;
+      for (const tarjeta of tarjetas) {
+        tarjeta.hidden = tipo !== 'todos' && tarjeta.dataset.tipo !== tipo;
+      }
+    }
+
+    filtro.addEventListener('change', aplicarFiltro);
+    aplicarFiltro();
+    filtro.hidden = false;
+  </script>
 </body>
 </html>

@@ -44,7 +44,8 @@ a {
   text-underline-offset: 0.25em;
 }
 
-a:focus-visible {
+a:focus-visible,
+.filtro input:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 5px;
 }
@@ -61,6 +62,42 @@ h1 {
 
 .introduccion p {
   color: #64584e;
+}
+
+.filtro {
+  min-inline-size: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.filtro legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.opciones-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opciones-filtro label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  border: 1px solid #ded5c8;
+  border-radius: 0.75rem;
+  background: #fffdf9;
+  cursor: pointer;
+}
+
+.opciones-filtro input {
+  margin: 0;
+  accent-color: #683d29;
 }
 
 .catalogo {
