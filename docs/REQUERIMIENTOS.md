@@ -4,7 +4,7 @@ Estado de los RF · `[x]` implementado y verificado · `[ ]` pendiente o en curs
 
 ## Primera versión
 
-Una página pública en español con el catálogo de bolsos y una sección de contacto de demostración. El carrito, el proceso de compra y los pagos quedan fuera de la V1.
+Una página pública en español con el catálogo de bolsos y una sección con los datos de contacto de Gancho. El carrito, el proceso de compra y los pagos quedan fuera de la V1.
 
 ## Implementados
 
@@ -20,7 +20,9 @@ Una página pública en español con el catálogo de bolsos y una sección de co
 
 - [x] **RF-3 · Consultar la sección de contacto**
   - **CA1.** La página incluye una sección titulada «Contacto». Un enlace «Contacto» al inicio de la página lleva a esa sección y se puede activar con el teclado.
-  - **CA2.** La sección muestra `contacto@example.com` como texto y lo identifica visiblemente como correo de ejemplo.
+  - ~~**CA2.** La sección muestra `contacto@example.com` como texto y lo identifica visiblemente como correo de ejemplo.~~
+  - **CA3.** La sección muestra «@gancho_bga», «ganchobga@gmail.com» y «Gancho en Facebook» con los destinos `https://www.instagram.com/gancho_bga/`, `mailto:ganchobga@gmail.com` y `https://www.facebook.com/profile.php?id=61574765424332&locale=es_LA`, respectivamente. También muestra «Bucaramanga, Santander, Colombia». Se retiran el correo de ejemplo y su aviso.
+  - **CA4.** Los tres enlaces reciben foco visible con Tab y se activan con Enter. El texto de contacto se lee completo a 320, 390 y 1280 píxeles CSS, sin desplazamiento horizontal.
 
 - [x] **RF-4 · Filtrar por modelo**
   - ~~**CA1.** Al seleccionar un color se muestran los modelos que lo tienen registrado. «Todos» restaura las cinco tarjetas.~~
@@ -58,7 +60,7 @@ static/
 
 1. Ejecutar el servidor local indicado en [AGENTS.md](../AGENTS.md#verificación) y abrir la página principal. Confirmar que las fotos cargan y que las cinco tarjetas cumplen RF-1. Revisar el texto alternativo en el inspector.
 2. Usar el modo adaptable del navegador a 320, 390 y 1280 píxeles CSS. Recorrer la página completa y comprobar la distribución, la legibilidad y el acceso al contacto según RF-2.
-3. Usar Tab hasta el enlace «Contacto» y pulsar Enter. Confirmar que lleva a la sección y que el correo está identificado como ejemplo, según RF-3.
+3. Usar Tab hasta el enlace «Contacto» y pulsar Enter. Confirmar que lleva a la sección. A los tres anchos de RF-2, comprobar los textos y destinos de RF-3, la retirada del correo de ejemplo y su aviso, la legibilidad y el foco visible. Activar los tres enlaces con Enter.
 4. Recorrer la página y confirmar que el catálogo carece de controles de carrito, compra o pago.
 5. Seleccionar cada modelo y comprobar que solo se muestra su tarjeta. Volver a «Todos» y confirmar que se muestran cinco tarjetas.
 6. En móvil y escritorio, abrir las fichas y comprobar sus datos. Con toque y teclado, seleccionar muestras y verificar que cambian la foto, el nombre, el indicador activo y el estado de disponibilidad.

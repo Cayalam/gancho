@@ -347,8 +347,7 @@ h2 {
   margin-top: 0.5rem;
 }
 
-.contacto strong {
-  display: block;
+.contacto a {
   overflow-wrap: anywhere;
 }
 
