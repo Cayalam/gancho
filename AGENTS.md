@@ -2,13 +2,14 @@
 
 ## Proyecto
 
-La primera versión será un catálogo público de bolsos con una sección de contacto. Los textos para visitantes estarán en español. El repositorio contiene las plantillas del equipo y todavía no tiene una aplicación web. La propuesta para la V1 usa HTML y CSS estáticos, sin dependencias de aplicación ni paso de compilación.
+Gancho tiene un catálogo público de bolsos, un carrito y una sección de contacto. Los textos para visitantes están en español. El sitio usa HTML, CSS y JavaScript estáticos, sin dependencias de aplicación ni paso de compilación.
 
 ## Estructura
 
 - `docs/REQUERIMIENTOS.md` define el alcance y la validación de la tienda.
-- La propuesta ubica la página en `static/index.html`, los estilos en `static/css/estilos.css` y las fotos en `static/img/bolsos/`. Mantén juntos los archivos del sitio y acuerda cualquier carpeta nueva de primer nivel que no figure en el plan.
-- Incluye los datos de ejemplo en el HTML, junto con sus tarjetas. Sirve los estilos y las fotos desde el mismo directorio web con rutas relativas. La V1 prescinde de backend, base de datos y variables de entorno.
+- La página está en `static/index.html`, los estilos en `static/css/estilos.css`, la lógica en `static/js/catalogo.js` y las fotos en `static/img/bolsos/`. Mantén juntos los archivos del sitio y acuerda cualquier carpeta nueva de primer nivel que no figure en el plan.
+- Mantén los datos del catálogo en el HTML, junto con sus tarjetas. Sirve los estilos, el script y las fotos desde el mismo directorio web con rutas relativas. El sitio prescinde de backend, base de datos y variables de entorno.
+- El carrito se guarda en el navegador y aplica el stock del modelo a la suma de sus colores. Configura el número de pedidos en `numeroWhatsApp`, en `static/js/catalogo.js`, con el código de país y solo dígitos. El cliente envía el mensaje en WhatsApp y Gancho confirma allí la disponibilidad, el envío y la forma de pago.
 
 ## Requerimientos
 
