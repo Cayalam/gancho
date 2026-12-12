@@ -3,51 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Casa Hebra · Catálogo de bolsos</title>
+  <title>Gancho · Catálogo de bolsos</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="encabezado">
     <div class="contenedor barra">
-      <span class="marca">Casa Hebra</span>
+      <img class="marca" src="img/logo-gancho.png" alt="Gancho" width="1219" height="1222">
       <nav aria-label="Principal">
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
   </header>
   <main class="contenedor">
+    <section class="destacados" aria-label="Bolsos destacados" hidden>
+      <div class="destacados-panel" aria-live="off">
+        <article class="destacado" data-modelo="anturio">
+          <div class="destacado-texto">
+            <h2>Anturio</h2>
+            <button class="destacado-ficha" type="button" aria-label="Ver bolso Anturio" aria-haspopup="dialog">Ver bolso</button>
+          </div>
+          <img src="img/bolsos/anturio.png" alt="Bolso rosa con asa corta y dos hebillas">
+        </article>
+        <article class="destacado" data-modelo="cayena" hidden>
+          <div class="destacado-texto">
+            <h2>Cayena</h2>
+            <button class="destacado-ficha" type="button" aria-label="Ver bolso Cayena" aria-haspopup="dialog">Ver bolso</button>
+          </div>
+          <img src="img/bolsos/cayena.png" alt="Bolso oscuro con solapa, llevado al hombro">
+        </article>
+        <article class="destacado" data-modelo="heliconia" hidden>
+          <div class="destacado-texto">
+            <h2>Heliconia</h2>
+            <button class="destacado-ficha" type="button" aria-label="Ver bolso Heliconia" aria-haspopup="dialog">Ver bolso</button>
+          </div>
+          <img src="img/bolsos/heliconia.png" alt="Bolso rojo curvo con asa de hombro">
+        </article>
+      </div>
+      <button class="destacado-flecha anterior" type="button" aria-label="Bolso anterior"></button>
+      <button class="destacado-flecha siguiente" type="button" aria-label="Bolso siguiente"></button>
+      <div class="destacado-indicadores" role="group" aria-label="Elegir bolso destacado">
+        <button type="button" aria-label="Mostrar Anturio" aria-current="true"></button>
+        <button type="button" aria-label="Mostrar Cayena"></button>
+        <button type="button" aria-label="Mostrar Heliconia"></button>
+      </div>
+      <button class="destacado-rotacion" type="button">Pausar</button>
+    </section>
     <header class="introduccion">
       <h1>Catálogo de bolsos</h1>
-      <p>Los bolsos, las imágenes y los precios de este catálogo son de ejemplo.</p>
     </header>
+    <div class="filtro" id="filtro-modelo" hidden>
+      <label for="modelo">Filtrar por modelo</label>
+      <select id="modelo">
+        <option value="" selected>Todos</option>
+        <option value="anturio">Anturio</option>
+        <option value="cayena">Cayena</option>
+        <option value="clavel">Clavel</option>
+        <option value="heliconia">Heliconia</option>
+        <option value="orquidea">Orquídea</option>
+      </select>
+      <p id="resultado-filtro" role="status"></p>
+    </div>
     <ul class="catalogo">
-      <li class="tarjeta">
-        <img src="img/bolsos/avellana.jpg" alt="Bolso tote marrón coñac con dos asas altas">
+      <li class="tarjeta" data-modelo="anturio" data-colores="beige lila marron negro rosa" data-colores-disponibles="">
+        <img src="img/bolsos/anturio.png" alt="Bolso rosa con asa corta y dos hebillas">
         <div class="detalle">
-          <h2>Tote Avellana</h2>
-          <p>$179.000 COP</p>
+          <h2>Anturio</h2>
+          <p>$60.000 COP</p>
+          <p>Disponibles: 6 bolsos</p>
         </div>
       </li>
-      <li class="tarjeta">
-        <img src="img/bolsos/arena.jpg" alt="Bandolera de fibra tejida color crema con correa marrón clara">
+      <li class="tarjeta" data-modelo="cayena" data-colores="blanco negro" data-colores-disponibles="">
+        <img src="img/bolsos/cayena.png" alt="Bolso oscuro con solapa, llevado al hombro">
         <div class="detalle">
-          <h2>Bandolera Arena</h2>
-          <p>$129.000 COP</p>
+          <h2>Cayena</h2>
+          <p>$58.000 COP</p>
+          <p>Disponibles: 8 bolsos</p>
         </div>
       </li>
-      <li class="tarjeta">
-        <img src="img/bolsos/luna.jpg" alt="Bolso negro de hombro en forma de media luna con asa corta">
+      <li class="tarjeta" data-modelo="clavel" data-colores="beige blanco marron negro" data-colores-disponibles="">
+        <img src="img/bolsos/clavel.png" alt="Bolso beige y crema con asa de mano">
         <div class="detalle">
-          <h2>Bolso Luna</h2>
-          <p>$149.000 COP</p>
+          <h2>Clavel</h2>
+          <p>$58.000 COP</p>
+          <p>Disponibles: 3 bolsos</p>
+        </div>
+      </li>
+      <li class="tarjeta" data-modelo="heliconia" data-colores="blanco lila marron rojo" data-colores-disponibles="">
+        <img src="img/bolsos/heliconia.png" alt="Bolso rojo curvo con asa de hombro">
+        <div class="detalle">
+          <h2>Heliconia</h2>
+          <p>$58.000 COP</p>
+          <p>Disponibles: 7 bolsos</p>
+        </div>
+      </li>
+      <li class="tarjeta" data-modelo="orquidea" data-colores="beige blanco negro rojo rosa" data-colores-disponibles="">
+        <img src="img/bolsos/orquidea.png" alt="Bolso blanco con asa fruncida">
+        <div class="detalle">
+          <h2>Orquídea</h2>
+          <p>$58.000 COP</p>
+          <p>Disponibles: 5 bolsos</p>
         </div>
       </li>
     </ul>
     <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
       <h2 id="titulo-contacto">Contacto</h2>
-      <p>Correo de ejemplo <strong>contacto@example.com</strong></p>
+      <p>Instagram <a href="https://www.instagram.com/gancho_bga/">@gancho_bga</a></p>
+      <p>Correo <a href="mailto:ganchobga@gmail.com">ganchobga@gmail.com</a></p>
+      <p>Bucaramanga, Santander, Colombia</p>
+      <p><a href="https://www.facebook.com/profile.php?id=61574765424332&amp;locale=es_LA">Gancho en Facebook</a></p>
     </section>
   </main>
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+    <form method="dialog" class="ficha-cierre">
+      <button type="submit" autofocus>Cerrar ficha</button>
+    </form>
+    <div class="ficha-contenido">
+      <img id="ficha-foto" alt="">
+      <div class="detalle">
+        <h2 id="ficha-nombre"></h2>
+        <p id="ficha-precio"></p>
+        <p id="ficha-total"></p>
+        <fieldset>
+          <legend>Colores</legend>
+          <div class="muestras" id="ficha-muestras"></div>
+        </fieldset>
+        <div role="status">
+          <p id="ficha-color"></p>
+          <p id="ficha-disponibilidad"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <script src="js/catalogo.js" defer></script>
 </body>
 </html>
