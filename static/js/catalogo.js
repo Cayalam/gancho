@@ -29,11 +29,11 @@ function filtrarPorModelo() {
   resultado.textContent = visibles === 1 ? '1 modelo' : `${visibles} modelos`;
 }
 
-function abrirFicha(tarjeta, boton) {
+function abrirFicha(tarjeta) {
   const principal = tarjeta.querySelector('img');
   const [precioTarjeta, totalTarjeta] = tarjeta.querySelectorAll('.detalle p');
   const coloresDisponibles = tarjeta.dataset.coloresDisponibles.split(' ');
-  nombre.textContent = boton.textContent;
+  nombre.textContent = tarjeta.querySelector('h2').textContent;
   precio.textContent = precioTarjeta.textContent;
   total.textContent = totalTarjeta.textContent;
   foto.src = principal.src;
@@ -63,6 +63,7 @@ function abrirFicha(tarjeta, boton) {
     muestras.append(muestra);
   }
   ficha.showModal();
+  programarRotacion();
 }
 
 for (const tarjeta of tarjetas) {
@@ -73,8 +74,79 @@ for (const tarjeta of tarjetas) {
   boton.textContent = titulo.textContent;
   boton.setAttribute('aria-haspopup', 'dialog');
   titulo.replaceChildren(boton);
-  boton.addEventListener('click', () => abrirFicha(tarjeta, boton));
+  boton.addEventListener('click', () => abrirFicha(tarjeta));
 }
+
+const destacados = document.querySelector('.destacados');
+const panel = destacados.querySelector('.destacados-panel');
+const diapositivas = destacados.querySelectorAll('.destacado');
+const indicadores = destacados.querySelectorAll('.destacado-indicadores button');
+const botonRotacion = destacados.querySelector('.destacado-rotacion');
+let diapositivaActiva = 0;
+let rotacionActiva = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let punteroDentro = false;
+let focoDentro = false;
+let temporizador;
+
+function programarRotacion() {
+  clearTimeout(temporizador);
+  const puedeAvanzar = rotacionActiva && !punteroDentro && !focoDentro && !ficha.open && !document.hidden;
+  panel.setAttribute('aria-live', puedeAvanzar ? 'off' : 'polite');
+  if (puedeAvanzar) {
+    temporizador = setTimeout(() => mostrarDestacado(diapositivaActiva + 1), 5000);
+  }
+}
+
+function actualizarRotacion() {
+  botonRotacion.textContent = rotacionActiva ? 'Pausar' : 'Reanudar';
+  programarRotacion();
+}
+
+function mostrarDestacado(indice) {
+  diapositivas[diapositivaActiva].hidden = true;
+  indicadores[diapositivaActiva].removeAttribute('aria-current');
+  diapositivaActiva = (indice + diapositivas.length) % diapositivas.length;
+  diapositivas[diapositivaActiva].hidden = false;
+  indicadores[diapositivaActiva].setAttribute('aria-current', 'true');
+  programarRotacion();
+}
+
+for (const [indice, diapositiva] of diapositivas.entries()) {
+  const tarjeta = Array.from(tarjetas).find(({ dataset }) => dataset.modelo === diapositiva.dataset.modelo);
+  diapositiva.querySelector('.destacado-ficha').addEventListener('click', () => abrirFicha(tarjeta));
+  indicadores[indice].addEventListener('click', () => mostrarDestacado(indice));
+}
+
+destacados.querySelector('.anterior').addEventListener('click', () => mostrarDestacado(diapositivaActiva - 1));
+destacados.querySelector('.siguiente').addEventListener('click', () => mostrarDestacado(diapositivaActiva + 1));
+botonRotacion.addEventListener('click', () => {
+  rotacionActiva = !rotacionActiva;
+  actualizarRotacion();
+});
+destacados.addEventListener('pointerenter', (evento) => {
+  if (evento.pointerType === 'mouse') {
+    punteroDentro = true;
+    programarRotacion();
+  }
+});
+destacados.addEventListener('pointerleave', (evento) => {
+  if (evento.pointerType === 'mouse') {
+    punteroDentro = false;
+    programarRotacion();
+  }
+});
+destacados.addEventListener('focusin', (evento) => {
+  focoDentro = evento.target.matches(':focus-visible');
+  programarRotacion();
+});
+destacados.addEventListener('focusout', (evento) => {
+  focoDentro = destacados.contains(evento.relatedTarget) && evento.relatedTarget.matches(':focus-visible');
+  programarRotacion();
+});
+ficha.addEventListener('close', programarRotacion);
+document.addEventListener('visibilitychange', programarRotacion);
+destacados.hidden = false;
+actualizarRotacion();
 
 modelo.value = '';
 modelo.addEventListener('change', filtrarPorModelo);

@@ -17,6 +17,39 @@
     </div>
   </header>
   <main class="contenedor">
+    <section class="destacados" aria-label="Bolsos destacados" hidden>
+      <div class="destacados-panel" aria-live="off">
+        <article class="destacado" data-modelo="anturio">
+          <div class="destacado-texto">
+            <h2>Anturio</h2>
+            <button class="destacado-ficha" type="button" aria-label="Ver bolso Anturio" aria-haspopup="dialog">Ver bolso</button>
+          </div>
+          <img src="img/bolsos/anturio.png" alt="Bolso rosa con asa corta y dos hebillas">
+        </article>
+        <article class="destacado" data-modelo="cayena" hidden>
+          <div class="destacado-texto">
+            <h2>Cayena</h2>
+            <button class="destacado-ficha" type="button" aria-label="Ver bolso Cayena" aria-haspopup="dialog">Ver bolso</button>
+          </div>
+          <img src="img/bolsos/cayena.png" alt="Bolso oscuro con solapa, llevado al hombro">
+        </article>
+        <article class="destacado" data-modelo="heliconia" hidden>
+          <div class="destacado-texto">
+            <h2>Heliconia</h2>
+            <button class="destacado-ficha" type="button" aria-label="Ver bolso Heliconia" aria-haspopup="dialog">Ver bolso</button>
+          </div>
+          <img src="img/bolsos/heliconia.png" alt="Bolso rojo curvo con asa de hombro">
+        </article>
+      </div>
+      <button class="destacado-flecha anterior" type="button" aria-label="Bolso anterior"></button>
+      <button class="destacado-flecha siguiente" type="button" aria-label="Bolso siguiente"></button>
+      <div class="destacado-indicadores" role="group" aria-label="Elegir bolso destacado">
+        <button type="button" aria-label="Mostrar Anturio" aria-current="true"></button>
+        <button type="button" aria-label="Mostrar Cayena"></button>
+        <button type="button" aria-label="Mostrar Heliconia"></button>
+      </div>
+      <button class="destacado-rotacion" type="button">Pausar</button>
+    </section>
     <header class="introduccion">
       <h1>Catálogo de bolsos</h1>
     </header>

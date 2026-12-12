@@ -32,6 +32,13 @@ Una página pública en español con el catálogo de bolsos y una sección de co
   - **CA2.** Con toque o teclado, cada muestra actualiza la foto y el nombre del color y resalta la selección.
   - **CA3.** Cada variante con foto se puede previsualizar. Se indica «Disponibilidad por confirmar» mientras falte confirmar el stock del color y «Disponible» si el stock está confirmado.
 
+- [x] **RF-6 · Explorar bolsos destacados**
+  - **CA1.** Entre el encabezado y el catálogo aparece un banner amplio con las fotos principales del catálogo para Anturio, Cayena y Heliconia. Cada diapositiva muestra el nombre del modelo y un botón «Ver bolso». El diseño usa los colores, la tipografía y el estilo de Gancho.
+  - ~~**CA2.** El carrusel empieza en Anturio y avanza manualmente. Las flechas laterales permiten ir a la diapositiva anterior y siguiente. Tres indicadores permiten elegir una diapositiva y distinguir la activa. Todos los controles funcionan con toque y teclado y muestran el foco al navegar con teclado.~~
+  - **CA2.** El carrusel empieza en Anturio y avanza cada cinco segundos. Las flechas y los tres indicadores permiten elegir una diapositiva manualmente y distinguir la activa. El botón «Pausar» / «Reanudar» controla el avance automático. La rotación se suspende con el puntero sobre el carrusel, al navegar con teclado dentro del carrusel o mientras una ficha está abierta. Con movimiento reducido, empieza en pausa. Todos los controles funcionan con toque y teclado y muestran el foco al navegar con teclado.
+  - **CA3.** Cada botón «Ver bolso» abre la ficha del modelo mostrado con su paleta de colores, incluso si el catálogo está filtrado por otro modelo.
+  - **CA4.** A 320, 390 y 1280 píxeles CSS cargan las tres imágenes y funcionan ambos tipos de controles y los tres botones «Ver bolso». A 320 y 390 píxeles se ve completo cada bolso, sin desplazamiento horizontal. En los tres anchos, el filtro sigue mostrando el modelo seleccionado y las muestras de color siguen cambiando la foto de su ficha.
+
 ## Estructura de la V1
 
 La página usa HTML semántico, CSS adaptable y fotos locales. Los datos del catálogo están en el HTML.
@@ -55,9 +62,15 @@ static/
 4. Recorrer la página y confirmar que el catálogo carece de controles de carrito, compra o pago.
 5. Seleccionar cada modelo y comprobar que solo se muestra su tarjeta. Volver a «Todos» y confirmar que se muestran cinco tarjetas.
 6. En móvil y escritorio, abrir las fichas y comprobar sus datos. Con toque y teclado, seleccionar muestras y verificar que cambian la foto, el nombre, el indicador activo y el estado de disponibilidad.
+7. A 320, 390 y 1280 píxeles CSS, comprobar la carga de las tres fotos de destacados, la selección con flechas e indicadores y el foco al navegar con Tab. Filtrar por Clavel y abrir cada ficha desde «Ver bolso». Confirmar que abre el modelo correcto, que sus muestras cambian la foto y que Clavel sigue seleccionado al cerrar.
+8. En esos mismos anchos, comprobar que la rotación comienza en Anturio, cambia cada cinco segundos y vuelve a Anturio después de Heliconia. Probar «Pausar» y «Reanudar», las pausas por puntero, foco de teclado y ficha abierta, y el arranque en pausa con movimiento reducido.
 
 **Resultado de la V1.** Chrome en modo sin interfaz, vía servidor HTTP local, verificó los tres RF a 320, 390 y 1280 píxeles CSS. En cada ancho cargaron las tres fotos, sin errores HTTP ni desplazamiento horizontal. El catálogo mostró una columna a 320 y 390 píxeles y tres a 1280. Tab enfocó el enlace «Contacto» y Enter navegó a la sección. Se verificaron los textos de ejemplo y la ausencia de controles de compra.
 
 **Actualización del catálogo.** Se comprobó la carga de las cinco fotos, los precios unitarios, los totales por modelo, los siete colores y la restauración de las cinco tarjetas con «Todos». En Chrome, el catálogo conservó una columna en la vista móvil y tres en escritorio.
 
 **Filtro por modelo y fichas.** En Chrome a 390 y 1280 píxeles CSS se verificaron las cinco opciones de modelo y «Todos». Se abrió la ficha de Heliconia y se seleccionó Blanco con toque y teclado. Se comprobaron la foto blanca, la muestra activa, el precio, el total por modelo y el mensaje de disponibilidad. También se verificó la carga de las veinte fotos de variantes.
+
+**Carrusel de destacados.** En Chrome a 320, 390 y 1280 píxeles CSS se comprobó el arranque en Anturio, la carga de las tres fotos, la navegación con flechas e indicadores, el foco visible y la apertura de las tres fichas mientras Clavel seguía filtrado. Se probaron los cinco filtros, la restauración con «Todos» y el cambio de foto con las muestras de las tres fichas destacadas.
+
+**Rotación automática.** En los tres anchos, Chrome verificó el ciclo de cinco segundos, las pausas, la reanudación y el arranque en pausa con movimiento reducido. Se repitieron las pruebas de navegación manual, carga de fotos, filtro y fichas.
