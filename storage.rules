@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function admin() {
+      return request.auth != null &&
+        firestore.get(/databases/(default)/documents/privado/admin).data.uid == request.auth.uid;
+    }
+
+    match /bolsos/{modelo}/{archivo} {
+      allow get: if admin();
+      allow create: if admin() &&
+        request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+  }
+}

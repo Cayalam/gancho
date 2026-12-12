@@ -1,0 +1,22 @@
+{
+  "firestore": { "rules": "firestore.rules" },
+  "storage": { "rules": "storage.rules" },
+  "functions": {
+    "source": ".",
+    "runtime": "nodejs22",
+    "ignore": ["node_modules", ".git", "static", "docs", "templates", "postgres", "proyectos", "scripts/gancho/bolsos", "**/.*", "*-debug.log"]
+  },
+  "hosting": {
+    "public": "static",
+    "ignore": ["**/.*"],
+    "rewrites": [{ "source": "/fotos/**", "function": { "functionId": "fotoPublica", "region": "us-central1" } }]
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8180 },
+    "storage": { "port": 9199 },
+    "functions": { "port": 5001 },
+    "hosting": { "port": 8010 },
+    "ui": { "enabled": false }
+  }
+}

@@ -1,0 +1,18 @@
+.admin { padding-block: 2rem 4rem; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+.admin-nav [aria-pressed="true"] { font-weight: bold; outline: 2px solid currentColor; }
+.formulario-admin { display: grid; gap: .9rem; max-width: 38rem; }
+.formulario-admin[hidden] { display: none; }
+.formulario-admin label { display: grid; gap: .35rem; }
+.formulario-admin :is(input, select) { font: inherit; padding: .4rem; min-width: 0; }
+.formulario-admin input[type="checkbox"] { justify-self: start; }
+.formulario-admin fieldset { min-width: 0; }
+.color-admin { margin-block: .5rem; }
+.color-admin label { margin-block: .5rem; }
+.vista-foto { width: 8rem; height: 8rem; object-fit: contain; }
+.vista-foto:not([src]) { display: none; }
+#editor-producto { width: min(42rem, calc(100% - 2rem)); max-height: 90dvh; overflow: auto; }
+#lista-productos { list-style: none; padding: 0; }
+.producto-admin { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid #ccc; }
+.producto-admin img { width: 100%; height: 5rem; object-fit: contain; }
+.producto-admin h3, .producto-admin p { margin: .25rem 0; }

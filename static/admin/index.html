@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Gancho</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <img class="marca" src="../img/logo-gancho.png" alt="Gancho" width="1219" height="1222">
+      <nav aria-label="Principal"><a href="../">Ver tienda</a></nav>
+    </div>
+  </header>
+  <main class="contenedor admin">
+    <h1>Administración</h1>
+    <p id="estado-sesion" role="status">Comprobando sesión…</p>
+    <form id="ingreso" class="formulario-admin" hidden>
+      <h2>Iniciar sesión</h2>
+      <label>Correo <input name="correo" type="email" required autocomplete="username"></label>
+      <label>Contraseña <input name="clave" type="password" required autocomplete="current-password"></label>
+      <button class="boton-pedido">Entrar</button>
+    </form>
+    <div id="panel-admin" hidden>
+      <nav class="admin-nav" aria-label="Administración">
+        <button type="button" id="ver-productos" aria-pressed="true">Productos</button>
+        <button type="button" id="ver-contacto" aria-pressed="false">Contacto</button>
+        <button type="button" id="salir">Cerrar sesión</button>
+      </nav>
+      <p id="estado-admin" role="status"></p>
+      <section id="productos-admin">
+        <h2>Productos</h2>
+        <button type="button" id="nuevo" class="boton-pedido">Nuevo producto</button>
+        <ul id="lista-productos"></ul>
+      </section>
+      <section id="contacto-admin" hidden>
+        <form id="form-contacto" class="formulario-admin">
+          <h2>Contacto</h2>
+          <label>Correo <input name="correo" type="email" required maxlength="254"></label>
+          <label>Ubicación <input name="ubicacion" required maxlength="200"></label>
+          <label>Instagram <input name="instagram" type="url" required maxlength="500"></label>
+          <label>Facebook <input name="facebook" type="url" required maxlength="500"></label>
+          <label>WhatsApp <input name="whatsapp" type="text" inputmode="numeric" maxlength="15"
+            pattern="[1-9][0-9]{6,14}" aria-describedby="ayuda-whatsapp"></label>
+          <p id="ayuda-whatsapp">Usa el código de país y solo dígitos. Deja el campo vacío para deshabilitar pedidos.</p>
+          <button class="boton-pedido">Guardar contacto</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor-producto" aria-labelledby="titulo-editor">
+    <form id="form-producto" class="formulario-admin">
+      <h2 id="titulo-editor">Producto</h2>
+      <label>Nombre <input name="nombre" required maxlength="100"></label>
+      <label>Precio en COP <input name="precio" type="number" required min="1" step="1"></label>
+      <label>Total disponible por modelo <input name="stock" type="number" required min="0" step="1"></label>
+      <label>Estado <select name="publicado"><option value="false">Oculto</option><option value="true">Publicado</option></select></label>
+      <label>Descripción de la foto principal <input name="alt" required maxlength="200"></label>
+      <label>Foto principal <input name="principal" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <p>Fotos JPEG, PNG o WebP de hasta 5 MB.</p>
+      <img id="vista-principal" class="vista-foto" alt="Vista previa de la foto principal">
+      <fieldset>
+        <legend>Colores</legend>
+        <div id="colores-admin"></div>
+        <button id="nuevo-color" type="button">Agregar color</button>
+      </fieldset>
+      <p id="estado-editor" role="status"></p>
+      <div class="admin-nav">
+        <button class="boton-pedido">Guardar producto</button>
+        <button id="cancelar" type="button">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="plantilla-color">
+    <fieldset class="color-admin">
+      <legend>Color</legend>
+      <label>Nombre del color <input name="color" required maxlength="60"></label>
+      <label><input name="disponible" type="checkbox"> Disponibilidad confirmada</label>
+      <label>Foto del color <input name="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <img class="vista-foto" alt="Vista previa del color">
+      <button type="button" class="quitar-color">Quitar color</button>
+    </fieldset>
+  </template>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
