@@ -2,14 +2,14 @@
 
 ## Proyecto
 
-Gancho tiene un catálogo público de bolsos, un carrito y una sección de contacto. Los textos para visitantes están en español. El sitio usa HTML, CSS y JavaScript estáticos, sin dependencias de aplicación ni paso de compilación.
+Gancho tiene un catálogo público de bolsos, un carrito, una sección de contacto y un panel privado. Los textos para visitantes están en español. La tienda y el panel usan HTML, CSS y JavaScript, con el SDK web de Firebase y sin paso de compilación.
 
 ## Estructura
 
 - `docs/REQUERIMIENTOS.md` define el alcance y la validación de la tienda.
-- La página está en `static/index.html`, los estilos en `static/css/estilos.css`, la lógica en `static/js/catalogo.js` y las fotos en `static/img/bolsos/`. Mantén juntos los archivos del sitio y acuerda cualquier carpeta nueva de primer nivel que no figure en el plan.
-- Mantén los datos del catálogo en el HTML, junto con sus tarjetas. Sirve los estilos, el script y las fotos desde el mismo directorio web con rutas relativas. El sitio prescinde de backend, base de datos y variables de entorno.
-- El carrito se guarda en el navegador y aplica el stock del modelo a la suma de sus colores. Configura el número de pedidos en `numeroWhatsApp`, en `static/js/catalogo.js`, con el código de país y solo dígitos. El cliente envía el mensaje en WhatsApp y Gancho confirma allí la disponibilidad, el envío y la forma de pago.
+- La tienda está en `static/index.html`, el panel en `static/admin/` y los módulos compartidos en `static/js/`. Mantén juntos los archivos públicos y acuerda cualquier carpeta nueva de primer nivel que no figure en el plan.
+- Firestore guarda los productos y el contacto. Firebase Authentication acredita al dueño y las reglas autorizan su UID mediante `privado/admin`. El bucket es privado. La función `fotoPublica` sirve únicamente fotos referenciadas por un producto publicado, sin entregar metadatos ni enlaces de descarga del bucket. Las fotos de migración quedan en `scripts/gancho/bolsos/`, fuera de Hosting.
+- El carrito se guarda en el navegador y aplica el stock del modelo a la suma de sus colores. Antes de abrir WhatsApp consulta los productos y usa el número guardado en Contacto, con código de país y solo dígitos. Gancho confirma el stock por color, el envío y la forma de pago por WhatsApp.
 
 ## Requerimientos
 
@@ -20,7 +20,7 @@ Gancho tiene un catálogo público de bolsos, un carrito y una sección de conta
 
 ## Verificación
 
-- Desde la raíz, abre un servidor local con `uv run --no-project python -m http.server 8000 --bind 127.0.0.1 --directory static`. En Windows, si tienes Python y su lanzador, puedes usar `py -m http.server 8000 --bind 127.0.0.1 --directory static`. Abre `http://127.0.0.1:8000/` y ejecuta el plan de verificación de los requerimientos.
+- Desde la raíz, instala las dependencias con `npm ci`. Ejecuta `npm run local` y, en otra terminal, `npm run cargar`. Abre `http://127.0.0.1:8010/` y `http://127.0.0.1:8010/admin/`. Para la suite automatizada, cierra primero los emuladores manuales y, con Chrome instalado, ejecuta `npm run verificar`. Consulta [la guía local y de publicación](docs/GANCHO-FIREBASE.md).
 - Antes de cada commit, ejecuta las comprobaciones aplicables y corrige o reporta los fallos. Cubre el caso esperado y el error principal de cada cambio de comportamiento cuando corresponda. Usa datos ficticios y servicios locales para las pruebas. Conserva la cobertura de las pruebas existentes.
 - Si se incorpora CI para la web, conserva el nombre del job `Tests` y ejecuta las comprobaciones acordadas para el sitio. `templates/ci.yml` es una referencia para proyectos Python con pytest. Conserva la cobertura y los pasos del workflow al corregir fallos.
 

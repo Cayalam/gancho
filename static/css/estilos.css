@@ -218,6 +218,12 @@ a:focus-visible {
   padding: 0.25rem 0;
 }
 
+.destacado-indicadores[hidden],
+.destacado-rotacion[hidden],
+.destacado-flecha[hidden] {
+  display: none;
+}
+
 .destacado-indicadores button {
   display: grid;
   place-items: center;
@@ -388,6 +394,16 @@ h2 {
 
 .muestra[aria-pressed="true"] {
   box-shadow: inset 0 0 0 3px #fffdf9, inset 0 0 0 6px #27201a;
+}
+
+.muestra-con-texto {
+  width: auto;
+  height: auto;
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  border-radius: .375rem;
+  background: #fff;
+  color: #30231e;
 }
 
 .muestra[data-color="beige"] { --color-muestra: #dac3a7; }

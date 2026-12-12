@@ -4,3 +4,8 @@
 
 # Claude Code: settings.json se versiona (configuración del equipo); el local es personal
 .claude/settings.local.json
+
+node_modules/
+*-debug.log
+.firebase/
+test-results/
